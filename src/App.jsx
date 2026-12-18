@@ -9,6 +9,8 @@ import CaseStudy from "./components/CaseStudy.jsx";
 import CommandPalette from "./components/CommandPalette.jsx";
 import Footer from "./components/Footer.jsx";
 import Nav from "./components/Nav.jsx";
+import CursorTrail from "./components/fx/CursorTrail.jsx";
+import { SHOW_CURSOR_TRAIL } from "./data/effects.js";
 import PaletteSwitcher from "./components/PaletteSwitcher.jsx";
 import { SHOW_PALETTE_SWITCHER } from "./data/palettes.js";
 import SectionRail from "./components/SectionRail.jsx";
@@ -105,6 +107,7 @@ function App() {
       <Footer />
 
       {SHOW_PALETTE_SWITCHER ? <PaletteSwitcher /> : null}
+      {SHOW_CURSOR_TRAIL ? <CursorTrail /> : null}
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
       <AnimatePresence>
         {caseIndex !== null ? (
