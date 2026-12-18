@@ -4,6 +4,12 @@ import Sams from "../assets/sams.png";
 export const projectData = [
   {
     name: "MapMyMoney",
+    metrics: [
+      { value: "2", label: "open-banking OAuth flows" },
+      { value: "4", label: "goal-planning modules" },
+      { value: "0", label: "bank credentials on the client" },
+    ],
+    category: "Fintech",
     source: "Algotix AI",
     kind: "client",
     image: null,
@@ -31,6 +37,12 @@ export const projectData = [
   },
   {
     name: "Flair Dialer",
+    metrics: [
+      { value: "#1", label: "contributor by volume (quarter)" },
+      { value: "3", label: "services secured fail-closed" },
+      { value: "GPT-4o", label: "call analysis in production" },
+    ],
+    category: "Leasing SaaS",
     source: "Algotix AI",
     kind: "client",
     image: null,
@@ -59,6 +71,12 @@ export const projectData = [
   },
   {
     name: "RevOps · Revenue Operations Platform",
+    metrics: [
+      { value: "18+", label: "Stripe webhook events synced" },
+      { value: "6", label: "AR aging buckets" },
+      { value: "1", label: "retry-safe billing intake" },
+    ],
+    category: "Revenue operations",
     source: "Algotix AI",
     kind: "client",
     image: null,
@@ -87,6 +105,11 @@ export const projectData = [
   },
   {
     name: "SAMS · Smart Appointment Management System",
+    metrics: [
+      { value: "3", label: "role-based dashboards" },
+      { value: "OpenAPI", label: "documented end to end" },
+    ],
+    category: "Healthcare",
     source: "Personal",
     kind: "personal",
     image: Sams,
@@ -115,6 +138,11 @@ export const projectData = [
   },
   {
     name: "Blog Platform",
+    metrics: [
+      { value: "MERN", label: "full-stack" },
+      { value: "JWT", label: "protected actions" },
+    ],
+    category: "Publishing",
     source: "Personal",
     kind: "personal",
     image: BlogPlatform,

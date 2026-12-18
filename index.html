@@ -1,10 +1,47 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abdul Wahab — Full-Stack Engineer</title>
+    <meta
+      name="description"
+      content="Abdul Wahab is a full-stack engineer building production SaaS and fintech platforms with React, Next.js, Node and TypeScript."
+    />
+    <meta property="og:title" content="Abdul Wahab — Full-Stack Engineer" />
+    <meta
+      property="og:description"
+      content="Production SaaS and fintech platforms with React, Next.js, Node and TypeScript."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f4e9d8" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+
     <script>
+      // Apply the saved (or system) theme before first paint.
+      (function () {
+        var theme = "light";
+        try {
+          theme = localStorage.getItem("theme") ||
+            (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        } catch (e) {}
+        document.documentElement.setAttribute("data-theme", theme);
+        try {
+          var vars = JSON.parse(localStorage.getItem("appearance-vars") || "null");
+          if (vars) {
+            for (var key in vars) document.documentElement.style.setProperty("--" + key, vars[key]);
+          }
+        } catch (e) {}
+      })();
+
+      // GitHub Pages SPA redirect (see public/404.html).
       (function (location) {
         if (location.search[1] === "/") {
           const decoded = location.search
@@ -17,7 +54,6 @@
         }
       })(window.location);
     </script>
-    <title>Portfolio</title>
   </head>
   <body>
     <div id="root"></div>
