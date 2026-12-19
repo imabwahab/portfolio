@@ -42,9 +42,9 @@ export const services = [
 
 // How you work with clients.
 export const processSteps = [
-  { title: "Discover", text: "We clarify goals, users and constraints. I ask a lot of questions so we build the right thing." },
-  { title: "Plan", text: "A lean technical plan: data model, architecture, milestones and what “done” means." },
-  { title: "Build", text: "Short iterations with regular demos, clean commits and tests for the parts that matter." },
-  { title: "Ship", text: "Production deploy with monitoring, documentation and a smooth hand-off." },
-  { title: "Support", text: "Fixes, improvements and new features as the product and its users grow." },
+  { title: "Discover", text: "We clarify goals, users and constraints. I ask a lot of questions so we build the right thing.", gets: "A clear brief" },
+  { title: "Plan", text: "A lean technical plan: data model, architecture, milestones and what “done” means.", gets: "Milestones and a timeline" },
+  { title: "Build", text: "Short iterations with regular demos, clean commits and tests for the parts that matter.", gets: "Regular demos" },
+  { title: "Ship", text: "Production deploy with monitoring, documentation and a smooth hand-off.", gets: "A live product with docs" },
+  { title: "Support", text: "Fixes, improvements and new features as the product and its users grow.", gets: "Fixes and new features" },
 ];
