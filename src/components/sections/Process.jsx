@@ -59,8 +59,8 @@ function Process() {
                     {String(i + 1).padStart(2, "0")}
                   </motion.span>
                   <div
-                    className={`card flex flex-1 flex-col p-5 transition-[transform,box-shadow,opacity,border-color] duration-500 lg:mt-4 ${
-                      on ? "-translate-x-[3px] -translate-y-[3px] border-accent shadow-[var(--shadow)]" : "opacity-65"
+                    className={`card flex flex-1 flex-col p-5 transition-[opacity,border-color,background-color] duration-500 lg:mt-4 ${
+                      on ? "border-accent bg-[color-mix(in_srgb,var(--accent)_7%,var(--surface-solid))]" : "opacity-65"
                     }`}
                   >
                     <ProcessArt index={i} play={i < shown} />

@@ -59,8 +59,8 @@ function Expertise() {
             <FadeIn as="li" key={layer.title} delay={i * 0.06}>
               <article
                 style={{ "--layer": accentFor(i) }}
-                className={`card flex h-full flex-col p-5 transition-[transform,box-shadow,border-color] duration-300 ${
-                  lit ? "-translate-x-[3px] -translate-y-[3px] !border-[var(--layer)] shadow-[4px_4px_0_0_var(--layer)]" : ""
+                className={`card flex h-full flex-col p-5 transition-[border-color,background-color] duration-300 ${
+                  lit ? "!border-[var(--layer)] bg-[color-mix(in_srgb,var(--layer)_7%,var(--surface-solid))]" : ""
                 }`}
               >
                 <div className="flex items-center gap-3">

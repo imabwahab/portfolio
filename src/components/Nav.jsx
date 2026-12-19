@@ -5,7 +5,11 @@ import { lockScroll } from "../lib/smoothScroll.js";
 import { useTheme } from "../lib/theme.js";
 import ScrollLink from "./fx/ScrollLink.jsx";
 import PaletteSwitcher from "./PaletteSwitcher.jsx";
+import Logo from "./Logo.jsx";
 import { SHOW_PALETTE_SWITCHER } from "../data/palettes.js";
+
+// Show "Abdul Wahab" next to the logo (wide screens only). Off: the logo stands alone.
+const SHOW_NAME_IN_NAV = false;
 
 /** Floating glass pill: logo, primary links with sliding marker, palette, theme, CTA. */
 function Nav({ links, allLinks, active, onOpenPalette }) {
@@ -37,14 +41,20 @@ function Nav({ links, allLinks, active, onOpenPalette }) {
   return (
     <>
       <motion.header
-        className="fixed inset-x-0 top-4 z-[60] flex justify-center px-4"
+        className="fixed inset-x-0 top-4 z-[60] flex justify-center px-4 md:px-8"
         initial={{ y: -40, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1], delay: 0.1 }}
       >
-        <div className="flex w-full max-w-[900px] items-center justify-between gap-2 rounded-full border-2 border-line-strong bg-surface-solid py-1.5 pl-4 pr-1.5">
-          <ScrollLink to="top" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-full py-1 pl-1 pr-2 font-semibold tracking-tight">
-            <span className="display text-2xl text-accent">Abdul Wahab</span>
+        <div className="flex w-full max-w-[1136px] items-center justify-between gap-2 md:grid md:grid-cols-[1fr_auto_1fr] rounded-full border-2 border-line-strong bg-surface-solid py-1.5 pl-4 pr-1.5">
+          <ScrollLink
+            to="top"
+            onClick={() => setOpen(false)}
+            aria-label="Abdul Wahab, back to top"
+            className="group flex items-center gap-2.5 justify-self-start rounded-full py-0.5 pr-2"
+          >
+            <Logo className="h-10 w-10 transition-transform duration-300 group-hover:-rotate-6" />
+            {SHOW_NAME_IN_NAV ? <span className="display hidden text-2xl text-accent sm:inline">Abdul Wahab</span> : null}
           </ScrollLink>
 
           <nav aria-label="Primary" className="hidden md:block">
@@ -76,7 +86,7 @@ function Nav({ links, allLinks, active, onOpenPalette }) {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 justify-self-end">
             <button
               type="button"
               onClick={onOpenPalette}
