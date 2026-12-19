@@ -33,22 +33,3 @@ export const principles = [
   { line: "Make it obvious.", note: "Code the next person can read without me." },
   { line: "Then make it fast.", note: "And measure it, rather than guessing." },
 ];
-
-export const strengths = [
-  {
-    title: "Frontend",
-    text: "Responsive React and Next.js interfaces in TypeScript, with reusable component libraries, data visualizations, and real-time UX driven by TanStack Query and Supabase Realtime.",
-  },
-  {
-    title: "Backend & APIs",
-    text: "Node.js, Express, and NestJS services with layered architecture, secure multi-tenant access control, and reliable API and business-logic design.",
-  },
-  {
-    title: "Integrations",
-    text: "Production integrations across Stripe billing, Twilio telephony, OpenAI analysis, Clerk authentication, and open-banking aggregation.",
-  },
-  {
-    title: "Data & Deploy",
-    text: "PostgreSQL, Supabase, MongoDB, and MySQL data modeling, deployed via Docker and Google Cloud Run / Vercel with Git-based CI/CD.",
-  },
-];
