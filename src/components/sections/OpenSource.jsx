@@ -48,7 +48,7 @@ function OpenSource() {
           <dl className="mt-8 grid grid-cols-3 gap-3">
             {stats.map((s) => (
               <div key={s.label}>
-                <dd className="display text-3xl text-accent">{s.value ?? "—"}</dd>
+                <dd className="display text-3xl text-accent">{s.value ?? "-"}</dd>
                 <dt className="mt-1 text-xs text-muted">{s.label}</dt>
               </div>
             ))}

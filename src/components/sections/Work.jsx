@@ -1,7 +1,7 @@
-import { FiArrowRight, FiArrowUpRight, FiGithub } from "react-icons/fi";
-import { projectData } from "../../data/projects.js";
+import { useId, useState } from "react";
+import { FiArrowUpRight, FiChevronDown, FiGithub } from "react-icons/fi";
+import { projectData, projectAnchor } from "../../data/projects.js";
 import { accentFor, inkFor, tintFor } from "../../lib/accents.js";
-import { useCaseStudy } from "../../lib/caseStudy.js";
 import ProjectArt from "../art/ProjectArt.jsx";
 import { FadeIn, Section } from "./Section.jsx";
 
@@ -23,13 +23,50 @@ function Metrics({ items }) {
   );
 }
 
-/** Client project: story + proof on one side, product illustration on the other. */
-function FeaturedProject({ project, index, flip, onOpen }) {
-  const accent = accentFor(index);
-  const [title, subtitle] = project.name.split(" · ");
+/** "What I built": closed by default, opens in place to show the top bullets. */
+function Highlights({ items, accent }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  if (!items?.length) return null;
 
   return (
-    <article className="card card-lift">
+    <div className={`mt-5 ${open ? "is-open" : ""}`}>
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-controls={id}
+        className="mono inline-flex items-center gap-1.5 text-text transition-colors hover:text-accent"
+      >
+        What I built
+        <FiChevronDown aria-hidden="true" className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+      </button>
+      <div id={id} className="acc" inert={!open}>
+        <div>
+          <ol className="mt-3 space-y-2.5">
+            {items.map((item, i) => (
+              <li key={item} className="flex gap-3 leading-relaxed text-muted">
+                <span className="mono pt-0.5" style={{ color: accent }}>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Project card: story + proof on one side, animated product illustration on the other. */
+function FeaturedProject({ project, index, flip }) {
+  const accent = accentFor(index);
+  const [title, subtitle] = project.name.split(" · ");
+  const personal = project.kind !== "client";
+
+  return (
+    <article id={projectAnchor(project)} className="card card-lift scroll-mt-28">
       <div className="ticket-head" style={{ background: accent, color: inkFor(index) }}>
         <span>
           No. {String(index + 1).padStart(2, "0")} · {project.category}
@@ -52,13 +89,43 @@ function FeaturedProject({ project, index, flip, onOpen }) {
           ))}
         </ul>
 
+        <Highlights items={project.highlights} accent={accent} />
+
         <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-8">
-          <button type="button" onClick={() => onOpen(index)} className="btn btn-accent">
-            Read case study <FiArrowRight aria-hidden="true" />
-          </button>
-          <a href={project.website} target="_blank" rel="noreferrer" className="btn btn-ghost">
-            Visit <FiArrowUpRight aria-hidden="true" />
-          </a>
+          {project.status ? (
+            <span className="chip">
+              <span className="status-dot" aria-hidden="true" /> {project.status}
+            </span>
+          ) : null}
+          {personal ? (
+            <>
+              {project.preview ? (
+                <a href={project.preview} target="_blank" rel="noreferrer" className="btn btn-accent">
+                  Live preview <FiArrowUpRight aria-hidden="true" />
+                </a>
+              ) : null}
+              {project.github ? (
+                <a href={project.github} target="_blank" rel="noreferrer" aria-label={`${title} source code on GitHub`} className="icon-btn">
+                  <FiGithub aria-hidden="true" />
+                </a>
+              ) : null}
+              {project.githubApi ? (
+                <a
+                  href={project.githubApi}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${title} API source code on GitHub`}
+                  className="btn btn-ghost !px-4 !py-2.5 text-sm"
+                >
+                  <FiGithub aria-hidden="true" /> API
+                </a>
+              ) : null}
+            </>
+          ) : (
+            <a href={project.website} target="_blank" rel="noreferrer" className="btn btn-accent">
+              Visit product <FiArrowUpRight aria-hidden="true" />
+            </a>
+          )}
         </div>
       </div>
 
@@ -75,42 +142,7 @@ function FeaturedProject({ project, index, flip, onOpen }) {
   );
 }
 
-/** Personal project row: screenshot, one line, proof, links. */
-function SideProject({ project, index, onOpen }) {
-  const [title, subtitle] = project.name.split(" · ");
-
-  return (
-    <article className="card card-lift flex h-full flex-col">
-      <button
-        type="button"
-        onClick={() => onOpen(index)}
-        aria-label={`Open case study: ${project.name}`}
-        className="group relative m-3 mb-0 block aspect-[16/9] overflow-hidden rounded-xl border-2 border-line-strong bg-surface-2"
-      >
-        {project.image ? (
-          <img src={project.image} alt="" loading="lazy" className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.03]" />
-        ) : null}
-      </button>
-      <div className="flex flex-1 flex-col p-6">
-        <p className="mono text-muted">{project.category} · Personal</p>
-        <h3 className="display mt-3 text-2xl">{title}</h3>
-        {subtitle ? <p className="text-sm text-muted">{subtitle}</p> : null}
-        <p className="mt-3 line-clamp-2 leading-relaxed text-muted">{project.summary}</p>
-        <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-5 text-sm font-semibold">
-          <a href={project.preview} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-accent">
-            Live preview <FiArrowUpRight aria-hidden="true" />
-          </a>
-          <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-muted hover:text-accent">
-            Source <FiGithub aria-hidden="true" />
-          </a>
-        </div>
-      </div>
-    </article>
-  );
-}
-
 function Work() {
-  const { open } = useCaseStudy();
   const client = projectData.filter((p) => p.kind === "client");
   const personal = projectData.filter((p) => p.kind !== "client");
 
@@ -119,23 +151,23 @@ function Work() {
       id="work"
       label="Selected work"
       title="Products I've helped build and ship."
-      aside="Client platforms built with the team at Algotix AI, then personal projects. Each opens into a full case study."
+      aside="Client platforms built with the team at Algotix AI, then personal projects."
     >
       <ul className="flex flex-col gap-5">
         {client.map((project, i) => (
           <FadeIn as="li" key={project.name}>
-            <FeaturedProject project={project} index={projectData.indexOf(project)} flip={i % 2 === 1} onOpen={open} />
+            <FeaturedProject project={project} index={projectData.indexOf(project)} flip={i % 2 === 1} />
           </FadeIn>
         ))}
       </ul>
 
       {personal.length > 0 ? (
         <>
-          <h3 className="display mb-6 mt-16 text-3xl">Side projects</h3>
-          <ul className="grid gap-5 md:grid-cols-2">
+          <h3 className="display mb-6 mt-16 text-3xl">Personal projects</h3>
+          <ul className="flex flex-col gap-5">
             {personal.map((project, i) => (
-              <FadeIn as="li" key={project.name} delay={i * 0.06}>
-                <SideProject project={project} index={projectData.indexOf(project)} onOpen={open} />
+              <FadeIn as="li" key={project.name}>
+                <FeaturedProject project={project} index={projectData.indexOf(project)} flip={(client.length + i) % 2 === 1} />
               </FadeIn>
             ))}
           </ul>

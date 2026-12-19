@@ -1,6 +1,3 @@
-import BlogPlatform from "../assets/BlogPlatform.png";
-import Sams from "../assets/sams.png";
-
 export const projectData = [
   {
     name: "MapMyMoney",
@@ -10,11 +7,8 @@ export const projectData = [
       { value: "0", label: "bank credentials on the client" },
     ],
     category: "Fintech",
-    source: "Algotix AI",
     kind: "client",
-    image: null,
     website: "https://mapmymoney.co.nz",
-    role: "Full-stack engineering",
     period: "2025 – 2026",
     stack: [
       "React 19",
@@ -28,11 +22,11 @@ export const projectData = [
     ],
     summary:
       "A New Zealand fintech platform that connects to users' bank accounts to track property equity and net wealth, and guides them through goal-based financial planning. It also includes an advisor dashboard for processing applications.",
+    // Top three, one line each: shown under the card's "What I built" toggle.
     highlights: [
-      "Built two full Akahu open-banking OAuth flows on a serverless proxy architecture that keeps bank credentials off the client, with CSRF protection, token refresh, and account syncing.",
-      "Delivered a real-time equity dashboard with custom LTV/LVR visualizations and NZ-specific lending-policy and max-lending calculations.",
-      "Developed goal-based financial planning modules (First Home, Invest, KiwiSaver, Retire) including a priority-goals engine and an onboarding discovery flow.",
-      "Created an advisor dashboard and automated data-export pipelines spanning Google Sheets, CSV, HTML reporting, and Slack notifications.",
+      "Two Akahu open-banking OAuth flows behind a serverless proxy, so bank credentials never reach the browser.",
+      "A real-time equity dashboard with custom LTV/LVR charts and NZ lending-policy calculations.",
+      "Goal-planning modules (First Home, Invest, KiwiSaver, Retire) plus an advisor dashboard.",
     ],
   },
   {
@@ -43,11 +37,8 @@ export const projectData = [
       { value: "GPT-4o", label: "call analysis in production" },
     ],
     category: "Leasing SaaS",
-    source: "Algotix AI",
     kind: "client",
-    image: null,
     website: "https://getflair.io",
-    role: "Lead contributor · Full-stack engineering",
     period: "2025 – Present",
     stack: [
       "Node.js",
@@ -61,12 +52,11 @@ export const projectData = [
     ],
     summary:
       "A multi-tenant SaaS platform for apartment-community leasing teams, unifying outbound dialing campaigns, AI-scored call recordings, and Secret Shopper audit programs within a role-based system spanning companies, communities, and users.",
+    // Top three, one line each: shown under the card's "What I built" toggle.
     highlights: [
-      "Served as lead contributor across Secret Shopper scoring, multi-tenant security, and infrastructure, delivering the highest individual contribution volume on the team over the quarter.",
-      "Designed and shipped the end-to-end manual and VA scoring pipeline, including a source-aware scorecard engine, a concurrency-safe task system, and a privacy-conscious labeled-dataset export.",
-      "Strengthened multi-tenant security by resolving cross-tenant access vulnerabilities across the Calls, Secret Shopper, and Emails services with shared, fail-closed authorization guards.",
-      "Resolved high-impact production issues such as race conditions, null-handling failures, and AI voiceprint misattribution, each accompanied by regression tests to prevent recurrence.",
-      "Owned core integrations spanning Twilio telephony, OpenAI GPT-4o call analysis, a deployment-driven front-end routing split, and a full EliseAI and Snowflake recording-and-analytics pipeline.",
+      "Top individual contributor on the team for the quarter, across scoring, security and infrastructure.",
+      "Closed cross-tenant access gaps in three services with one shared guard that denies by default.",
+      "Built the manual and VA call-scoring pipeline, alongside GPT-4o call analysis in production.",
     ],
   },
   {
@@ -77,11 +67,8 @@ export const projectData = [
       { value: "1", label: "retry-safe billing intake" },
     ],
     category: "Revenue operations",
-    source: "Algotix AI",
     kind: "client",
-    image: null,
     website: "https://getflair.io",
-    role: "Full-stack engineering",
     period: "2025 – Present",
     stack: [
       "TypeScript",
@@ -95,68 +82,92 @@ export const projectData = [
     ],
     summary:
       "A full-stack revenue operations platform that layers enterprise accounts-receivable workflows, collections, and revenue analytics on top of Stripe, built for B2B debt recovery at scale.",
+    // Top three, one line each: shown under the card's "What I built" toggle.
     highlights: [
-      "Modeled real corporate billing structures through account-hierarchy management (parent HQ → child properties → independents) with automatic parent/child financial rollups.",
-      "Delivered AR aging reports across six time buckets with point-in-time historical reporting, Excel export, and flexible parent/child/invoice grouping.",
-      "Engineered an idempotent, atomic billing-intake flow that provisions a RevOps account, Stripe customer, and subscription in a single retry-safe operation resilient to partial failures.",
-      "Built live Stripe synchronization across 18+ webhook event types and a database-driven commission engine powering monthly CSM payout reports.",
-      "Established a strict layered architecture (types → repository → service → controller → routes) with real-time activity feeds via Supabase Realtime.",
+      "Retry-safe billing intake that creates the account, Stripe customer and subscription in one operation.",
+      "Live Stripe sync across 18+ webhook event types, plus a commission engine for payout reports.",
+      "AR aging reports across six buckets, with point-in-time history and Excel export.",
+    ],
+  },
+  {
+    name: "PR Reviewer · Self-improving code review agent",
+    metrics: [
+      { value: "1", label: "isolated worktree per review" },
+      { value: "Every", label: "new commit triggers a review" },
+      { value: "Claude", label: "review model" },
+    ],
+    category: "Developer tooling",
+    kind: "personal",
+    // In progress: the repo is private and opens later, so no preview/source links yet.
+    status: "In progress",
+    period: "2026 – Present",
+    stack: ["Node.js", "TypeScript", "Git worktrees", "Claude API"],
+    summary:
+      "An AI pull-request reviewer that picks up new commits on a pull request and reviews them automatically, running each review against an isolated git worktree tracked in a ledger. Built first as a working tool for reviewing my own pull requests, now being extended into a system that improves its own review quality from accepted and rejected feedback.",
+    // Top three, one line each: shown under the card's "What I built" toggle.
+    highlights: [
+      "Reviews every new commit on a pull request automatically, using Claude as the review model.",
+      "Runs each review in its own isolated git worktree, with every run tracked in a ledger.",
+      "Final-year project at The Islamia University of Bahawalpur: proposal approved, SRS submitted, SDD in progress.",
     ],
   },
   {
     name: "SAMS · Smart Appointment Management System",
     metrics: [
-      { value: "3", label: "role-based dashboards" },
+      { value: "3", label: "roles, each with its own dashboard" },
+      { value: "2", label: "apps: Next.js web + Express API" },
       { value: "OpenAPI", label: "documented end to end" },
     ],
     category: "Healthcare",
-    source: "Personal",
     kind: "personal",
-    image: Sams,
     preview: "https://sams-web-azure.vercel.app/",
     github: "https://github.com/imabwahab/sams-web",
-    role: "Full-stack healthcare management platform",
-    period: "Portfolio project",
+    githubApi: "https://github.com/imabwahab/sams-api",
+    period: "2026",
     stack: [
       "Next.js 15",
-      "React 19",
       "TypeScript",
-      "Express",
+      "Express 5",
       "Prisma",
       "MySQL",
       "TanStack Query",
+      "NextAuth",
+      "Zod",
       "Tailwind CSS",
     ],
     summary:
-      "A production-ready, role-based platform that digitizes the doctor–patient appointment workflow for clinics, serving patients, doctors, and admins through one unified system.",
+      "A full-stack platform that digitizes the doctor-patient appointment workflow for clinics. Patients find doctors and book slots, doctors manage their schedules, and admins run the system, all through one role-based app.",
+    // Top three, one line each: shown under the card's "What I built" toggle.
     highlights: [
-      "Built role-based dashboards for patients, doctors, and admins, with doctor discovery, search, and specialization filtering.",
-      "Designed smart scheduling with weekly availability, automatic conflict prevention, and a tracked appointment lifecycle.",
-      "Shipped a type-safe REST API with Express, Prisma, and Zod validation, documented end to end with Swagger/OpenAPI.",
-      "Applied production patterns including JWT auth, bcrypt hashing, soft deletes, request logging, and consistent error handling.",
+      "A Next.js 15 frontend and an Express 5 API, built and deployed as two separate apps.",
+      "Role-based dashboards for patients, doctors and admins, with scheduling and conflict prevention.",
+      "Prisma and MySQL with versioned migrations, JWT and Google sign-in, Zod validation and Swagger docs.",
     ],
   },
   {
     name: "Blog Platform",
     metrics: [
-      { value: "MERN", label: "full-stack" },
-      { value: "JWT", label: "protected actions" },
+      { value: "MERN", label: "full stack, end to end" },
+      { value: "JWT", label: "protected author actions" },
+      { value: "CRUD", label: "post management" },
     ],
     category: "Publishing",
-    source: "Personal",
     kind: "personal",
-    image: BlogPlatform,
     preview: "https://blog-source-pink.vercel.app/",
-    github: "https://github.com/imabwahab/blog-source.git",
-    role: "Full-stack MERN application",
+    github: "https://github.com/imabwahab/blog-source",
     period: "Portfolio project",
-    stack: ["React", "Node.js", "MongoDB", "JWT Auth"],
+    stack: ["React", "Node.js", "Express", "MongoDB", "JWT Auth"],
     summary:
-      "A full-stack blogging platform covering content management, authentication, and an end-to-end MERN application workflow.",
+      "A full-stack blogging platform where authors sign up, write and manage their posts, and readers browse what's published. Built on the MERN stack from the database to the interface.",
+    // Top three, one line each: shown under the card's "What I built" toggle.
     highlights: [
-      "Connected frontend and backend layers in a single product workflow.",
-      "Implemented JWT-based authentication for protected actions.",
-      "Used MongoDB for content persistence and application state.",
+      "A full MERN app: React frontend, Node and Express API, MongoDB storage.",
+      "JWT authentication so only signed-in authors can create, edit or delete their posts.",
+      "Deployed live on Vercel.",
     ],
   },
 ];
+
+/** Element id of a project's card, e.g. "project-flair-dialer". */
+export const projectAnchor = (project) =>
+  `project-${project.name.split(" · ")[0].toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`;

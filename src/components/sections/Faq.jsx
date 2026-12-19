@@ -44,7 +44,7 @@ function Faq() {
     <Section id="faq" label="FAQ" title="Questions, answered.">
       <div className="grid gap-3 lg:grid-cols-12">
         <FadeIn className="card flex flex-col justify-between gap-6 p-6 md:p-7 lg:col-span-4 lg:self-start">
-          <p className="leading-relaxed text-muted">Can&apos;t find what you&apos;re looking for? Ask me directly — I&apos;m happy to help.</p>
+          <p className="leading-relaxed text-muted">Can&apos;t find what you&apos;re looking for? Ask me directly, I&apos;m happy to help.</p>
           <ScrollLink to="contact" className="btn btn-accent mt-6 self-start">
             Ask a question
           </ScrollLink>

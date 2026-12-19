@@ -33,10 +33,10 @@ export function FadeIn({ as = "div", delay = 0, className = "", children, ...res
   return (
     <Tag
       className={className}
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1], delay }}
+      transition={{ duration: 0.45, ease: [0.2, 0.7, 0.2, 1], delay }}
       {...rest}
     >
       {children}

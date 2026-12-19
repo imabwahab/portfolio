@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { FiCheck, FiDroplet, FiMoon, FiSun, FiX } from "react-icons/fi";
+import { FiCheck, FiMoon, FiSun, FiX } from "react-icons/fi";
 import { palettes } from "../data/palettes.js";
 import { useAppearance } from "../lib/theme.js";
 
@@ -19,9 +19,9 @@ function Swatches({ vars }) {
 }
 
 /**
- * Floating "Colours" button (bottom-left) that opens a panel to try every
- * colour scheme in light or dark. The choice is saved on this device.
- * Hide it with SHOW_PALETTE_SWITCHER in src/data/palettes.js.
+ * Nav button (a tiny colour wheel of the current scheme) that drops down a
+ * panel to try every colour scheme in light or dark. The choice is saved on
+ * this device. Hide it with SHOW_PALETTE_SWITCHER in src/data/palettes.js.
  */
 function PaletteSwitcher() {
   const [open, setOpen] = useState(false);
@@ -51,7 +51,8 @@ function PaletteSwitcher() {
   const current = palettes.find((p) => p.id === palette);
 
   return (
-    <div className="fixed bottom-5 left-5 z-[80]">
+    // Phones: the panel anchors to the full-width header (right-4); from sm up, to this button.
+    <div className="sm:relative">
       <AnimatePresence>
         {open ? (
           <motion.div
@@ -59,10 +60,11 @@ function PaletteSwitcher() {
             id="palette-panel"
             role="dialog"
             aria-label="Colour scheme"
-            className="card absolute bottom-16 left-0 w-[min(340px,calc(100vw-2.5rem))] p-4 shadow-[var(--shadow)]"
-            initial={{ opacity: 0, y: 10, scale: 0.97 }}
+            className="card absolute right-4 top-[calc(100%+14px)] sm:right-0 max-h-[calc(100dvh-6.5rem)] w-[min(340px,calc(100vw-2rem))] origin-top-right overflow-y-auto p-4 shadow-[var(--shadow)]"
+           
+            initial={{ opacity: 0, y: -8, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.97 }}
+            exit={{ opacity: 0, y: -6, scale: 0.97 }}
             transition={{ duration: 0.18 }}
           >
             <div className="flex items-center justify-between">
@@ -117,7 +119,7 @@ function PaletteSwitcher() {
                 );
               })}
             </ul>
-            <p className="mt-3 text-xs text-muted">Saved on this device. Pick a favourite, then set it as the default in src/data/palettes.js.</p>
+            <p className="mt-3 text-xs text-muted">Your pick is saved on this device.</p>
           </motion.div>
         ) : null}
       </AnimatePresence>
@@ -128,11 +130,15 @@ function PaletteSwitcher() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="palette-panel"
-        className="btn btn-accent !px-4 !py-3 shadow-[var(--shadow)]"
+        aria-label={`Colour scheme: ${current?.name}`}
+        title="Colour scheme"
+        className="icon-btn !h-10 !w-10"
       >
-        <FiDroplet aria-hidden="true" />
-        <span>Colours</span>
-        <span className="hidden text-xs font-medium opacity-80 sm:inline">· {current?.name}</span>
+        <span
+          aria-hidden="true"
+          className="block h-[18px] w-[18px] rounded-full border-2 border-line-strong"
+          style={{ background: "conic-gradient(var(--accent) 0 25%, var(--peach) 0 50%, var(--sky) 0 75%, var(--c4) 0)" }}
+        />
       </button>
     </div>
   );

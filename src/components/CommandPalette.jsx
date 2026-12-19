@@ -4,9 +4,8 @@ import { FiArrowUpRight, FiCornerDownLeft, FiDroplet, FiFileText, FiHash, FiLink
 import { palettes, SHOW_PALETTE_SWITCHER } from "../data/palettes.js";
 import { setPalette, toggleTheme } from "../lib/theme.js";
 import { sections } from "../data/navigation.js";
-import { projectData } from "../data/projects.js";
+import { projectAnchor, projectData } from "../data/projects.js";
 import { contactData } from "../data/contact.js";
-import { useCaseStudy } from "../lib/caseStudy.js";
 import { lockScroll, scrollToId } from "../lib/smoothScroll.js";
 
 /**
@@ -18,18 +17,17 @@ function CommandPalette({ open, onClose }) {
   const [cursor, setCursor] = useState(0);
   const [copied, setCopied] = useState(false);
   const inputRef = useRef(null);
-  const { open: openCase } = useCaseStudy();
 
   const commands = useMemo(
     () => [
       { group: "Go to", label: "Top", icon: FiHash, run: () => scrollToId("top") },
       ...sections.map((l) => ({ group: "Go to", label: l.name, icon: FiHash, run: () => scrollToId(l.to) })),
-      ...projectData.map((p, i) => ({
-        group: "Case studies",
+      ...projectData.map((p) => ({
+        group: "Projects",
         label: p.name.split(" · ")[0],
         hint: p.category,
         icon: FiFileText,
-        run: () => openCase(i),
+        run: () => scrollToId(projectAnchor(p)),
       })),
       ...contactData.socials.map((s) => ({
         group: "Links",
@@ -63,7 +61,7 @@ function CommandPalette({ open, onClose }) {
         },
       },
     ],
-    [openCase],
+    [],
   );
 
   const results = commands.filter((c) =>
@@ -149,7 +147,7 @@ function CommandPalette({ open, onClose }) {
               <span className="kbd">Esc</span>
             </div>
 
-            <ul id="palette-list" role="listbox" className="max-h-[50vh] overflow-y-auto p-2" data-lenis-prevent>
+            <ul id="palette-list" role="listbox" className="max-h-[50vh] overflow-y-auto p-2">
               {results.length === 0 ? <li className="px-3 py-6 text-center text-sm text-muted">No matches.</li> : null}
               {results.map((command, i) => {
                 const showGroup = command.group !== lastGroup;

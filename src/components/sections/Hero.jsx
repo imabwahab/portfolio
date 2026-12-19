@@ -103,7 +103,7 @@ function Hero() {
             className="relative aspect-[3/4] w-full rounded-t-[200px] rounded-b-3xl border-[6px] border-line-strong object-cover object-[50%_20%]"
           />
           <span className="display absolute -bottom-5 -left-4 rotate-[-6deg] rounded-full border-2 border-line-strong bg-peach px-5 py-2 text-xl text-text">
-            Hi, I&apos;m Abdul!
+            Hi, I&apos;m Abdul Wahab!
           </span>
         </motion.div>
       </div>

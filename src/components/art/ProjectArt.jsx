@@ -1,9 +1,8 @@
 import { motion } from "motion/react";
 
 /*
- * Illustrative product "mini-UIs" for client projects whose real screens are
- * private. They depict each product's core feature (no real data) and animate
- * in when scrolled into view.
+ * Illustrative product "mini-UIs", one per project. They depict each product's
+ * core feature (no real data) and animate in when scrolled into view.
  */
 
 const ease = [0.2, 0.7, 0.2, 1];
@@ -248,10 +247,229 @@ function RevOpsArt({ accent }) {
   );
 }
 
+function SamsArt({ accent }) {
+  const days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+  // Slot states per time row: 0 free, 1 booked, 2 off (unavailable).
+  const slots = [
+    [0, 1, 0, 2, 0],
+    [1, 0, 0, 0, 1],
+    [0, 0, 1, 0, 2],
+  ];
+  const statuses = ["Pending", "Accepted", "Done"];
+  return (
+    <Window url="SAMS · Doctor schedule" accent={accent}>
+      <Panel label="This week" className="col-span-2">
+        <div className="grid flex-1 grid-cols-5 content-around gap-1">
+          {days.map((d) => (
+            <span key={d} className="text-center text-[0.5rem] text-muted">
+              {d}
+            </span>
+          ))}
+          {slots.flat().map((state, i) => (
+            <motion.span
+              key={i}
+              className="h-4 rounded-[4px] border"
+              style={
+                state === 1
+                  ? { background: accent, borderColor: accent }
+                  : state === 2
+                    ? { background: "var(--track)", borderColor: "transparent" }
+                    : { borderColor: accent, opacity: 0.55 }
+              }
+              variants={pop}
+              custom={i * 0.35}
+            />
+          ))}
+        </div>
+      </Panel>
+      <Panel label="Appointment">
+        <ol className="relative flex flex-1 flex-col justify-around pl-3">
+          <svg viewBox="0 0 4 60" preserveAspectRatio="none" className="absolute bottom-2 left-[3px] top-2 h-[calc(100%-1rem)] w-1" aria-hidden="true">
+            <motion.path d="M2 0 V 60" style={{ stroke: accent }} strokeWidth="1.5" fill="none" variants={draw} />
+          </svg>
+          {statuses.map((s, i) => (
+            <motion.li key={s} className="relative flex items-center gap-1.5 text-[0.55rem] text-muted" variants={pop} custom={i * 1.5}>
+              <span
+                className="absolute -left-3 h-2 w-2 rounded-full border"
+                style={{ borderColor: accent, background: i < 2 ? accent : "var(--surface-solid)" }}
+              />
+              {s}
+            </motion.li>
+          ))}
+        </ol>
+      </Panel>
+      <Panel label="Find a doctor" className="col-span-3">
+        <div className="flex flex-1 flex-col justify-around gap-1.5">
+          <div className="flex items-center gap-1.5 rounded-md border border-line px-2 py-1">
+            <span className="text-[0.55rem] text-muted" aria-hidden="true">⌕</span>
+            <motion.span className="block h-1.5 w-2/5 origin-left rounded-full bg-[var(--track-strong)]" variants={growX} />
+          </div>
+          <div className="flex flex-wrap gap-1">
+            {["Cardiology", "Dermatology", "Pediatrics", "Neurology"].map((s, i) => (
+              <motion.span
+                key={s}
+                className="rounded-full border px-1.5 py-0.5 text-[0.5rem]"
+                style={i === 0 ? { background: accent, borderColor: accent, color: "var(--surface-solid)" } : { borderColor: "var(--line)", color: "var(--muted)" }}
+                variants={pop}
+                custom={i + 1}
+              >
+                {s}
+              </motion.span>
+            ))}
+          </div>
+        </div>
+      </Panel>
+    </Window>
+  );
+}
+
+function BlogArt({ accent }) {
+  const lines = [0.95, 0.88, 0.92, 0.6];
+  const posts = [
+    ["Getting started with MERN", "React"],
+    ["JWT auth, explained", "Node"],
+    ["Modeling posts in MongoDB", "Database"],
+  ];
+  return (
+    <Window url="Blog · Write a post" accent={accent}>
+      <Panel label="Editor" className="col-span-2">
+        <div className="flex flex-1 flex-col justify-around gap-1">
+          <motion.span className="block h-2.5 w-3/4 origin-left rounded-full" style={{ background: accent }} variants={growX} />
+          {lines.map((w, i) => (
+            <motion.span
+              key={i}
+              className="block h-1.5 origin-left rounded-full bg-[var(--track-strong)]"
+              style={{ width: `${w * 100}%` }}
+              variants={growX}
+              custom={i + 1}
+            />
+          ))}
+        </div>
+      </Panel>
+      <Panel label="Session">
+        <div className="flex flex-1 flex-col items-center justify-center gap-1.5">
+          <motion.span
+            className="flex h-8 w-8 items-center justify-center rounded-full border-2 text-sm"
+            style={{ borderColor: accent, color: accent }}
+            variants={pop}
+            custom={1}
+            aria-hidden="true"
+          >
+            ⚿
+          </motion.span>
+          <motion.span className="mono rounded-md px-1.5 py-0.5 text-[0.5rem] text-white" style={{ background: accent }} variants={pop} custom={2}>
+            JWT ✓
+          </motion.span>
+          <motion.span className="rounded-md border border-line-strong px-2 py-0.5 text-[0.5rem] font-bold" variants={pop} custom={3}>
+            Publish
+          </motion.span>
+        </div>
+      </Panel>
+      <Panel label="Posts" className="col-span-3">
+        <ul className="flex flex-1 flex-col justify-around gap-1">
+          {posts.map(([title, tag], i) => (
+            <motion.li key={title} className="flex items-center gap-2" variants={pop} custom={i + 2}>
+              <span className="h-4 w-6 shrink-0 rounded-[4px]" style={{ background: accent, opacity: 0.25 + i * 0.2 }} />
+              <span className="flex-1 truncate text-[0.55rem]">{title}</span>
+              <span className="rounded-full border border-line px-1.5 text-[0.45rem] text-muted">{tag}</span>
+            </motion.li>
+          ))}
+        </ul>
+      </Panel>
+    </Window>
+  );
+}
+
+function PrReviewerArt({ accent }) {
+  // Diff lines: [kind, width] where kind is " " context, "+" added, "-" removed.
+  const diff = [
+    [" ", 0.7],
+    ["-", 0.55],
+    ["+", 0.8],
+    ["+", 0.62],
+    [" ", 0.45],
+  ];
+  const notes = [
+    ["!", "Null check"],
+    ["✓", "Tests added"],
+    ["?", "Rename var"],
+  ];
+  const ledger = [
+    ["a1f9c3e", "wt/review-41", "Reviewed"],
+    ["7be02d4", "wt/review-42", "Reviewed"],
+    ["c58e1a0", "wt/review-43", "Running"],
+  ];
+  return (
+    <Window url="PR Reviewer · Review pass" accent={accent}>
+      <Panel label="Diff" className="col-span-2">
+        <div className="flex flex-1 flex-col justify-around gap-1">
+          {diff.map(([kind, w], i) => (
+            <div key={i} className="flex items-center gap-1.5">
+              <span
+                className="mono w-2.5 shrink-0 text-center text-[0.55rem]"
+                style={{ color: kind === "+" ? accent : "var(--muted)" }}
+              >
+                {kind}
+              </span>
+              <motion.span
+                className="block h-1.5 origin-left rounded-full"
+                style={{
+                  width: `${w * 100}%`,
+                  background: kind === "+" ? accent : "var(--track-strong)",
+                  opacity: kind === "-" ? 0.45 : 1,
+                }}
+                variants={growX}
+                custom={i}
+              />
+            </div>
+          ))}
+        </div>
+      </Panel>
+      <Panel label="Review notes">
+        <ul className="flex flex-1 flex-col justify-around gap-1">
+          {notes.map(([mark, text], i) => (
+            <motion.li key={text} className="flex items-center gap-1.5 text-[0.55rem] text-muted" variants={pop} custom={i + 2}>
+              <span
+                className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full text-[0.5rem] font-bold text-white"
+                style={{ background: mark === "✓" ? accent : "var(--track-strong)" }}
+              >
+                {mark}
+              </span>
+              <span className="truncate">{text}</span>
+            </motion.li>
+          ))}
+        </ul>
+      </Panel>
+      <Panel label="Worktree ledger" className="col-span-3">
+        <ul className="flex flex-1 flex-col justify-around gap-1">
+          {ledger.map(([hash, tree, state], i) => (
+            <motion.li key={hash} className="flex items-center gap-2 text-[0.52rem]" variants={pop} custom={i + 3}>
+              <span className="mono" style={{ color: accent }}>
+                {hash}
+              </span>
+              <span className="mono flex-1 truncate text-muted">{tree}</span>
+              <span
+                className="rounded-full border px-1.5"
+                style={state === "Running" ? { borderColor: accent, color: accent } : { borderColor: "var(--line)", color: "var(--muted)" }}
+              >
+                {state === "Running" ? "● " : "✓ "}
+                {state}
+              </span>
+            </motion.li>
+          ))}
+        </ul>
+      </Panel>
+    </Window>
+  );
+}
+
 const artByName = {
+  "PR Reviewer · Self-improving code review agent": PrReviewerArt,
   MapMyMoney: MapMyMoneyArt,
   "Flair Dialer": FlairDialerArt,
   "RevOps · Revenue Operations Platform": RevOpsArt,
+  "SAMS · Smart Appointment Management System": SamsArt,
+  "Blog Platform": BlogArt,
 };
 
 /** Returns the illustration for a project, or null if it has none. */

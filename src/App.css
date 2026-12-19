@@ -1,8 +1,7 @@
 @import "tailwindcss";
-@import "lenis/dist/lenis.css";
 
 /* ------------------------------------------------------------------
-   "Warm retro" — 70s palette (burnt orange, mustard, teal, brown on
+   "Warm retro": 70s palette (burnt orange, mustard, teal, brown on
    cream), Shrikhand display type, outlined cards, ticket details.
    Token names are shared by every component; only values change.
    ------------------------------------------------------------------ */
@@ -154,6 +153,7 @@
     background: repeating-conic-gradient(var(--peach) 0 10deg, transparent 10deg 20deg);
     opacity: 0.5;
     animation: spin 90s linear infinite;
+    will-change: transform; /* rotate the painted layer instead of repainting it */
   }
 
   @keyframes spin {

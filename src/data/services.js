@@ -5,7 +5,7 @@ export const services = [
   {
     icon: FiLayers,
     title: "SaaS product development",
-    text: "End-to-end builds of multi-tenant web platforms — from data model and auth to dashboards and deployment.",
+    text: "End-to-end builds of multi-tenant web platforms, from data model and auth to dashboards and deployment.",
     deliverables: ["Architecture & data model", "Role-based access", "Production deployment"],
   },
   {
@@ -29,7 +29,7 @@ export const services = [
   {
     icon: FiLink,
     title: "Third-party integrations",
-    text: "Reliable integrations with telephony, AI, auth and open-banking providers — wrapped behind clean service layers.",
+    text: "Reliable integrations with telephony, AI, auth and open-banking providers, wrapped behind clean service layers.",
     deliverables: ["Twilio & OpenAI", "Clerk auth", "Open banking (Akahu)"],
   },
   {

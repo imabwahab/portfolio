@@ -1,32 +1,22 @@
-// Work history, newest first. Entries marked PLACEHOLDER are samples — replace or delete them.
+// Work history, newest first.
 export const experienceData = [
   {
     company: "Algotix AI",
-    role: "Full-Stack Engineer",
-    period: "Sep 2025 – Present",
-    location: "Remote",
+    role: "Full Stack Engineer",
+    period: "Jan 2026 – Present",
+    location: "Bahawalpur · On-site",
     current: true,
     summary:
-      "Building production web platforms across fintech, real-estate SaaS, and revenue operations, including a NZ open-banking wealth tracker, a multi-tenant leasing dialer, and a Stripe-based accounts-receivable system. My work spans frontend, backend, and third-party integrations, with a focus on security, financial correctness, and maintainable architecture.",
-    tags: ["React", "Node.js", "PostgreSQL", "Stripe", "Twilio", "OpenAI"],
+      "Full stack engineer on a product team delivering production web applications for international clients. Backend services and REST APIs in Node.js, NestJS and TypeScript, owning features from schema to production. PostgreSQL data modeling, React and Next.js interfaces, Dockerized services deployed to Google Cloud through automated CI/CD.",
+    tags: ["Node.js", "NestJS", "TypeScript", "PostgreSQL", "React", "Docker", "GCP"],
   },
   {
-    // PLACEHOLDER
-    company: "Company Name",
-    role: "Frontend Developer",
-    period: "20XX – 20XX",
-    location: "City / Remote",
+    company: "Algotix AI",
+    role: "MERN Stack Developer Intern",
+    period: "Sep 2025 – Dec 2025",
+    location: "Bahawalpur · On-site",
     summary:
-      "Sample entry — describe the team, the product, and two or three things you shipped or improved, with results where you can.",
-    tags: ["React", "JavaScript", "Tailwind CSS"],
-  },
-  {
-    // PLACEHOLDER
-    company: "Company / Freelance",
-    role: "Web Developer (Intern)",
-    period: "20XX – 20XX",
-    location: "City / Remote",
-    summary: "Sample entry — an internship, freelance work, or your first role. Delete it if not needed.",
-    tags: ["HTML", "CSS", "JavaScript"],
+      "Four-month full stack internship building and shipping features to production on client web applications. Converted to a full-time Full Stack Engineer role at the end of it.",
+    tags: ["MongoDB", "Express.js", "React", "Node.js", "Next.js", "TypeScript", "PostgreSQL", "GCP"],
   },
 ];

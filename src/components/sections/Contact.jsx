@@ -10,7 +10,7 @@ import { FadeIn } from "./Section.jsx";
 const statusText = {
   idle: "I usually reply within a day or two.",
   sending: "Sending your message…",
-  success: "Message sent — thank you! I'll be in touch soon.",
+  success: "Message sent. Thank you! I'll be in touch soon.",
   error: "That didn't go through. Please try again, or reach me on LinkedIn.",
 };
 

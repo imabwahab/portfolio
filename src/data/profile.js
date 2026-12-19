@@ -2,7 +2,7 @@ import profile from "../assets/profile-photo.jpeg";
 
 export const profileData = {
   name: "Abdul Wahab",
-  title: "Full-Stack Engineer",
+  title: "Full-Stack Developer",
   currently: "Algotix AI",
   since: "Sep 2025",
   location: "Pakistan",
@@ -13,23 +13,23 @@ export const profileData = {
   // the address you want visitors to use; the button stays hidden while empty.
   email: "",
   // One-line positioning statement. Words wrapped in *asterisks* are highlighted.
-  headline: "Software that *can't break*, made with care.",
-  bio: "I'm Abdul, a full-stack engineer at Algotix AI. I build the payments, permissions and data behind SaaS & fintech products — in React, Node and TypeScript.",
+  headline: "Full-stack apps, built *end to end*.",
+  bio: "I'm Abdul Wahab, a Full Stack Engineer. I build software end to end, from the data and logic underneath to the interface people actually use. Tools change from one project to the next, but the fundamentals don't, and that's where I've put my time. I own my work from the first idea to production, and I care about clear code and products that feel fast.",
   tagline:
-    "React, Next.js, Node and TypeScript — from real-time dashboards and payment flows to secure, multi-tenant backends.",
+    "React, Next.js, Node and TypeScript, from real-time dashboards and polished interfaces to APIs, databases and deployment.",
   profileImage: profile,
   stats: [
     { value: 3, suffix: "", label: "Production platforms" },
     { value: 5, suffix: "+", label: "Live integrations" },
-    { value: 3, suffix: "", label: "Industries: fintech, proptech, revops" },
+    { value: 5, suffix: "", label: "Products shipped end to end" },
   ],
 };
 
 // Short, quotable working principles (shown as a manifesto).
 export const principles = [
-  { line: "Make it correct.", note: "Money and permissions don't get a second try." },
-  { line: "Make it fail closed.", note: "When in doubt, deny — then explain why." },
-  { line: "Make it retry-safe.", note: "Networks fail. Double-clicks happen. Charge once." },
+  { line: "Start with the data.", note: "Get the model right and the rest of the stack gets simpler." },
+  { line: "Keep the API clear.", note: "Clean contracts, validation, and errors the UI can actually use." },
+  { line: "Make the UI feel fast.", note: "Loading states, instant feedback, no dead ends." },
   { line: "Make it obvious.", note: "Code the next person can read without me." },
   { line: "Then make it fast.", note: "And measure it, rather than guessing." },
 ];

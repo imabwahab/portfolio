@@ -59,16 +59,18 @@ function Footer() {
                   </a>
                 </li>
               ))}
-              <li>
-                <a
-                  href={`${import.meta.env.BASE_URL}${aboutData.resumeFile}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-text/85 transition-colors hover:text-accent"
-                >
-                  Résumé <FiDownload aria-hidden="true" />
-                </a>
-              </li>
+              {aboutData.resumeFile ? (
+                <li>
+                  <a
+                    href={`${import.meta.env.BASE_URL}${aboutData.resumeFile}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-text/85 transition-colors hover:text-accent"
+                  >
+                    Résumé <FiDownload aria-hidden="true" />
+                  </a>
+                </li>
+              ) : null}
             </ul>
           </div>
         </nav>

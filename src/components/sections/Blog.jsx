@@ -1,5 +1,5 @@
 import { FiArrowUpRight, FiClock } from "react-icons/fi";
-import { posts } from "../../data/social-proof.js";
+import { publishedPosts as posts } from "../../data/social-proof.js";
 import { FadeIn, Section } from "./Section.jsx";
 
 function PostCard({ post }) {
@@ -33,9 +33,12 @@ function PostCard({ post }) {
   );
 }
 
+/** Shows published posts only (those with a url); hidden while there are none. */
 function Blog() {
+  if (posts.length === 0) return null;
+
   return (
-    <Section id="blog" label="Writing" title="Notes from the build." aside="Write-ups on the engineering problems I run into — security, payments, integrations.">
+    <Section id="blog" label="Writing" title="Notes from the build." aside="Write-ups on building full-stack products: interfaces, APIs, data and integrations.">
       <ul className="grid gap-3 md:grid-cols-3">
         {posts.map((post, i) => (
           <FadeIn as="li" key={post.title} delay={i * 0.06}>

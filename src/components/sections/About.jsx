@@ -28,9 +28,11 @@ function About() {
             ))}
           </dl>
 
-          <a href={resumeHref} target="_blank" rel="noreferrer" className="btn btn-accent mt-10">
-            Download résumé <FiDownload aria-hidden="true" />
-          </a>
+          {aboutData.resumeFile ? (
+            <a href={resumeHref} target="_blank" rel="noreferrer" className="btn btn-accent mt-10">
+              Download résumé <FiDownload aria-hidden="true" />
+            </a>
+          ) : null}
         </FadeIn>
 
         {/* Principles + Now */}

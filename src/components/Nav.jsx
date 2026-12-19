@@ -4,6 +4,8 @@ import { FiArrowUpRight, FiCommand, FiMoon, FiSun } from "react-icons/fi";
 import { lockScroll } from "../lib/smoothScroll.js";
 import { useTheme } from "../lib/theme.js";
 import ScrollLink from "./fx/ScrollLink.jsx";
+import PaletteSwitcher from "./PaletteSwitcher.jsx";
+import { SHOW_PALETTE_SWITCHER } from "../data/palettes.js";
 
 /** Floating glass pill: logo, primary links with sliding marker, palette, theme, CTA. */
 function Nav({ links, allLinks, active, onOpenPalette }) {
@@ -42,7 +44,7 @@ function Nav({ links, allLinks, active, onOpenPalette }) {
       >
         <div className="flex w-full max-w-[900px] items-center justify-between gap-2 rounded-full border-2 border-line-strong bg-surface-solid py-1.5 pl-4 pr-1.5">
           <ScrollLink to="top" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-full py-1 pl-1 pr-2 font-semibold tracking-tight">
-            <span className="display text-2xl text-accent">Abdul</span>
+            <span className="display text-2xl text-accent">Abdul Wahab</span>
           </ScrollLink>
 
           <nav aria-label="Primary" className="hidden md:block">
@@ -83,6 +85,7 @@ function Nav({ links, allLinks, active, onOpenPalette }) {
             >
               <FiCommand aria-hidden="true" />
             </button>
+            {SHOW_PALETTE_SWITCHER ? <PaletteSwitcher /> : null}
             <button type="button" onClick={toggleTheme} aria-label={`Switch to ${nextTheme} theme`} className="icon-btn !h-10 !w-10">
               {theme === "dark" ? <FiSun aria-hidden="true" /> : <FiMoon aria-hidden="true" />}
             </button>

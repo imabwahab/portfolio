@@ -1,4 +1,4 @@
-import { testimonials } from "../../data/social-proof.js";
+import { hasTestimonials, testimonials } from "../../data/social-proof.js";
 import { accentFor, inkFor } from "../../lib/accents.js";
 import { FadeIn, Section } from "./Section.jsx";
 
@@ -48,6 +48,7 @@ function Row({ items, reverse }) {
 
 /** Two rows of quotes drifting in opposite directions; pauses on hover. */
 function Testimonials() {
+  if (!hasTestimonials) return null;
   const second = [...testimonials.slice(2), ...testimonials.slice(0, 2)];
 
   return (
@@ -55,7 +56,7 @@ function Testimonials() {
       <ul className="sr-only">
         {testimonials.map((t, i) => (
           <li key={i}>
-            “{t.quote}” — {t.name}, {t.role}
+            “{t.quote}” {t.name}, {t.role}
           </li>
         ))}
       </ul>

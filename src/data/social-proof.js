@@ -1,37 +1,18 @@
 // Testimonials, blog posts, open-source info and FAQ.
-// Testimonials and blog posts below are PLACEHOLDERS — replace them with real ones
-// before publishing. A post without a `url` shows as "Coming soon".
 
-export const testimonials = [
-  {
-    quote:
-      "Placeholder testimonial — replace with a real quote from a client, manager or teammate. Mention the result they got and what working with you was like.",
-    name: "Client Name",
-    role: "Role, Company",
-  },
-  {
-    quote:
-      "Placeholder testimonial — a sentence or two about your reliability, communication, or a specific problem you solved for them.",
-    name: "Colleague Name",
-    role: "Role, Company",
-  },
-  {
-    quote: "Placeholder testimonial — short and specific works best. Ask for permission before publishing.",
-    name: "Manager Name",
-    role: "Role, Company",
-  },
-  {
-    quote: "Placeholder testimonial — add as many as you like; they scroll automatically.",
-    name: "Client Name",
-    role: "Role, Company",
-  },
-];
+// Real quotes only, from real people, with their permission. The section stays
+// hidden until there are at least two. Format:
+//   { quote: "…", name: "Full Name", role: "Role, Company" },
+export const testimonials = [];
+export const hasTestimonials = testimonials.length >= 2;
 
+// Post ideas. A post is shown only once it has a `url` (and a real `date`);
+// the Writing section stays hidden until at least one is published.
 export const posts = [
   {
-    title: "Designing fail-closed authorization for multi-tenant SaaS",
-    excerpt: "Lessons from closing cross-tenant access gaps with shared guards that deny by default.",
-    tag: "Security",
+    title: "From schema to screen: shipping one feature across the stack",
+    excerpt: "How I take a feature from the data model and API through to the UI and production.",
+    tag: "Full stack",
     date: "Coming soon",
     readTime: "8 min",
     url: "",
@@ -45,21 +26,23 @@ export const posts = [
     url: "",
   },
   {
-    title: "Open-banking OAuth without leaking credentials",
-    excerpt: "Keeping bank tokens off the client with a serverless proxy, CSRF protection and token refresh.",
-    tag: "Fintech",
+    title: "Real-time dashboards with React, TanStack Query and Supabase",
+    excerpt: "Keeping the UI in sync with the database without polling, flicker or stale data.",
+    tag: "Frontend",
     date: "Coming soon",
     readTime: "7 min",
     url: "",
   },
 ];
 
+export const publishedPosts = posts.filter((post) => post.url);
+
 export const openSource = {
   githubUser: "imabwahab",
   repos: [
     {
       name: "sams-web",
-      description: "Role-based clinic appointment platform — Next.js, Express, Prisma, MySQL.",
+      description: "Role-based clinic appointment platform. Next.js, Express, Prisma, MySQL.",
       language: "TypeScript",
       url: "https://github.com/imabwahab/sams-web",
     },
@@ -76,7 +59,7 @@ export const openSource = {
 export const faqs = [
   {
     q: "Are you available for new work?",
-    a: "Yes — I'm open to freelance projects and full-time roles. Send a message with a short description and I'll reply within a day or two.",
+    a: "Yes, I'm open to freelance projects and full-time roles. Send a message with a short description and I'll reply within a day or two.",
   },
   {
     q: "Which time zones can you work with?",
@@ -84,11 +67,11 @@ export const faqs = [
   },
   {
     q: "What kind of projects are the best fit?",
-    a: "SaaS and fintech products: multi-tenant platforms, dashboards, payments and billing, and integrations with services like Stripe, Twilio, OpenAI or open-banking providers.",
+    a: "Full-stack web apps where one developer can own a feature from the database to the UI: SaaS platforms, dashboards, APIs, and integrations with services like Stripe, Twilio or OpenAI.",
   },
   {
     q: "Can you join an existing codebase?",
-    a: "Absolutely. Most of my work is in established, production codebases — I start by reading the code and conventions, then ship small, well-tested changes.",
+    a: "Absolutely. Most of my work is in established, production codebases. I start by reading the code and conventions, then ship small, well-tested changes.",
   },
   {
     q: "How do engagements usually work?",
