@@ -9,9 +9,8 @@ export const profileData = {
   timeZone: "Asia/Karachi",
   timeZoneLabel: "PKT · UTC+5",
   status: "Available for work",
-  // Public contact email for the click-to-copy button. PLACEHOLDER: set it to
-  // the address you want visitors to use; the button stays hidden while empty.
-  email: "",
+  // Public contact email for the click-to-copy button (hidden while empty).
+  email: "imabwahab56@gmail.com",
   // One-line positioning statement. Words wrapped in *asterisks* are highlighted.
   headline: "Full-stack apps, built *end to end*.",
   bio: "I'm Abdul Wahab, a Full Stack Engineer. I build software end to end, from the data and logic underneath to the interface people actually use. Tools change from one project to the next, but the fundamentals don't, and that's where I've put my time. I own my work from the first idea to production, and I care about clear code and products that feel fast.",
