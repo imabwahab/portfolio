@@ -61,7 +61,7 @@ function Hero() {
         <div className="lg:col-span-7">
           <motion.p className="mono inline-flex items-center gap-2.5 rounded-full border-2 border-line-strong px-4 py-2" {...rise(0)}>
             <span className="status-dot" aria-hidden="true" />
-            Now booking projects
+            Open to new opportunities
           </motion.p>
 
           <motion.h1 id="hero-title" className="display mt-7 text-[clamp(3rem,6.6vw,6rem)] leading-[1]" {...rise(0.08)}>

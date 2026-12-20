@@ -8,7 +8,7 @@ import Magnetic from "../fx/Magnetic.jsx";
 import { FadeIn } from "./Section.jsx";
 
 const statusText = {
-  idle: "I usually reply within a day or two.",
+  idle: "I'll get back to you as soon as possible.",
   sending: "Sending your message…",
   success: "Message sent. Thank you! I'll be in touch soon.",
   error: "That didn't go through. Please try again, or reach me on LinkedIn.",

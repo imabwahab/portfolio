@@ -1,14 +1,14 @@
 export const projectData = [
   {
-    name: "MapMyMoney",
+    name: "atlas advice",
     metrics: [
-      { value: "2", label: "open-banking OAuth flows" },
-      { value: "4", label: "goal-planning modules" },
+      { value: "6", label: "free review request flows" },
+      { value: "5+", label: "scenario maps on real numbers" },
       { value: "0", label: "bank credentials on the client" },
     ],
     category: "Fintech",
     kind: "client",
-    website: "https://mapmymoney.co.nz",
+    website: "https://atlasadvice.co.nz",
     period: "2025 – 2026",
     stack: [
       "React 19",
@@ -21,20 +21,20 @@ export const projectData = [
       "TanStack Query",
     ],
     summary:
-      "A New Zealand fintech platform that connects to users' bank accounts to track property equity and net wealth, and guides them through goal-based financial planning. It also includes an advisor dashboard for processing applications.",
+      "A licensed New Zealand advice firm for mortgages, investments and KiwiSaver, with atlas, a free money app that links bank accounts through open banking and maps scenarios on your real numbers. Built end to end, from the public advice site to the app behind it.",
     // Top three, one line each: shown under the card's "What I built" toggle.
     highlights: [
-      "Two Akahu open-banking OAuth flows behind a serverless proxy, so bank credentials never reach the browser.",
-      "A real-time equity dashboard with custom LTV/LVR charts and NZ lending-policy calculations.",
-      "Goal-planning modules (First Home, Invest, KiwiSaver, Retire) plus an advisor dashboard.",
+      "The atlas app: a Home base net-position view, scenario maps and DIY or fully managed Journeys.",
+      "Read-only Akahu open banking behind a serverless proxy, with two-step verification.",
+      "Six free review request flows on the advice site, each routed to a licensed adviser.",
     ],
   },
   {
-    name: "Flair Dialer",
+    name: "Dialer",
     metrics: [
-      { value: "#1", label: "contributor by volume (quarter)" },
       { value: "3", label: "services secured fail-closed" },
       { value: "GPT-4o", label: "call analysis in production" },
+      { value: "3", label: "role levels: company, community, user" },
     ],
     category: "Leasing SaaS",
     kind: "client",
@@ -54,9 +54,9 @@ export const projectData = [
       "A multi-tenant SaaS platform for apartment-community leasing teams, unifying outbound dialing campaigns, AI-scored call recordings, and Secret Shopper audit programs within a role-based system spanning companies, communities, and users.",
     // Top three, one line each: shown under the card's "What I built" toggle.
     highlights: [
-      "Top individual contributor on the team for the quarter, across scoring, security and infrastructure.",
-      "Closed cross-tenant access gaps in three services with one shared guard that denies by default.",
-      "Built the manual and VA call-scoring pipeline, alongside GPT-4o call analysis in production.",
+      "A manual and VA call-scoring pipeline, alongside GPT-4o call analysis in production.",
+      "One shared deny-by-default guard that closed cross-tenant access gaps in three services.",
+      "Outbound dialing campaigns on Twilio, running on Google Cloud Run.",
     ],
   },
   {
@@ -168,6 +168,6 @@ export const projectData = [
   },
 ];
 
-/** Element id of a project's card, e.g. "project-flair-dialer". */
+/** Element id of a project's card, e.g. "project-dialer". */
 export const projectAnchor = (project) =>
   `project-${project.name.split(" · ")[0].toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`;

@@ -77,7 +77,7 @@ function Ring({ accent, value }) {
   );
 }
 
-function MapMyMoneyArt({ accent }) {
+function AtlasArt({ accent }) {
   const goals = [
     ["First Home", 0.72],
     ["Invest", 0.48],
@@ -85,7 +85,7 @@ function MapMyMoneyArt({ accent }) {
     ["Retire", 0.34],
   ];
   return (
-    <Window url="MapMyMoney · Equity dashboard" accent={accent}>
+    <Window url="atlas · Equity map" accent={accent}>
       <Panel label="Net equity" className="col-span-2">
         <svg viewBox="0 0 200 80" preserveAspectRatio="none" className="h-full w-full" aria-hidden="true">
           <defs>
@@ -132,7 +132,7 @@ function MapMyMoneyArt({ accent }) {
   );
 }
 
-function FlairDialerArt({ accent }) {
+function DialerArt({ accent }) {
   const bars = [4, 9, 6, 12, 8, 14, 10, 5, 11, 16, 9, 13, 7, 15, 10, 6, 12, 8, 14, 9, 5, 11, 7, 13, 9, 6, 10, 4];
   const checks = [
     ["Greeting & intro", true],
@@ -141,7 +141,7 @@ function FlairDialerArt({ accent }) {
     ["Follow-up booked", false],
   ];
   return (
-    <Window url="Flair Dialer · Call review" accent={accent}>
+    <Window url="Dialer · Call review" accent={accent}>
       <Panel label="Call recording" className="col-span-2">
         <div className="flex flex-1 items-center gap-2">
           <span
@@ -465,8 +465,8 @@ function PrReviewerArt({ accent }) {
 
 const artByName = {
   "PR Reviewer · Self-improving code review agent": PrReviewerArt,
-  MapMyMoney: MapMyMoneyArt,
-  "Flair Dialer": FlairDialerArt,
+  "atlas advice": AtlasArt,
+  Dialer: DialerArt,
   "RevOps · Revenue Operations Platform": RevOpsArt,
   "SAMS · Smart Appointment Management System": SamsArt,
   "Blog Platform": BlogArt,

@@ -59,7 +59,7 @@ export const openSource = {
 export const faqs = [
   {
     q: "Are you available for new work?",
-    a: "Yes, I'm open to freelance projects and full-time roles. Send a message with a short description and I'll reply within a day or two.",
+    a: "Yes, I'm open to full-time roles and project work. Send a message with a short description and I'll get back to you as soon as possible.",
   },
   {
     q: "Which time zones can you work with?",

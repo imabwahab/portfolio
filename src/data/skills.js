@@ -1,4 +1,4 @@
-import { FaCss3Alt, FaGitAlt, FaGithub, FaHtml5, FaNode, FaReact } from "react-icons/fa6";
+import { FaAws, FaCss3Alt, FaGitAlt, FaGithub, FaHtml5, FaNode, FaReact } from "react-icons/fa6";
 import { BiLogoMongodb, BiLogoNetlify } from "react-icons/bi";
 import { BsFiletypeSql } from "react-icons/bs";
 import { IoLogoJavascript, IoLogoVercel } from "react-icons/io5";
@@ -79,6 +79,7 @@ export const stackLayers = [
     headline: "Shipping and running it",
     text: "Repeatable deploys, settings kept out of the code, and enough monitoring to know when something breaks.",
     skills: [
+      { icon: FaAws, name: "AWS" },
       { icon: SiDocker, name: "Docker" },
       { icon: SiGooglecloud, name: "Google Cloud", aliases: ["Google Cloud Run"] },
       { icon: IoLogoVercel, name: "Vercel", aliases: ["Vercel Serverless"] },
