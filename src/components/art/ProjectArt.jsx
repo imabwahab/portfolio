@@ -78,29 +78,31 @@ function Ring({ accent, value }) {
 }
 
 function AtlasArt({ accent }) {
-  const goals = [
-    ["First Home", 0.72],
-    ["Invest", 0.48],
-    ["KiwiSaver", 0.86],
-    ["Retire", 0.34],
+  const accounts = ["Bank", "KiwiSaver", "Mortgage"];
+  const maps = [
+    ["Property equity", "+$38k"],
+    ["Cashflow", "+$640/mo"],
+    ["KiwiSaver at 65", "$284k"],
+    ["Refix ready", "Mar"],
   ];
   return (
-    <Window url="atlas · Equity map" accent={accent}>
-      <Panel label="Net equity" className="col-span-2">
-        <svg viewBox="0 0 200 80" preserveAspectRatio="none" className="h-full w-full" aria-hidden="true">
+    <Window url="atlas · Home base" accent={accent}>
+      <Panel label="Net position" className="col-span-2">
+        <p className="display text-lg leading-none">$412k</p>
+        <svg viewBox="0 0 200 60" preserveAspectRatio="none" className="mt-1 h-full min-h-0 w-full" aria-hidden="true">
           <defs>
-            <linearGradient id="mm-fill" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id="atlas-fill" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" style={{ stopColor: accent, stopOpacity: 0.35 }} />
               <stop offset="100%" style={{ stopColor: accent, stopOpacity: 0 }} />
             </linearGradient>
           </defs>
           <motion.path
-            d="M0 70 C 25 66, 35 58, 55 55 S 90 48, 110 38 S 150 30, 165 20 S 190 12, 200 8 L 200 80 L 0 80 Z"
-            fill="url(#mm-fill)"
+            d="M0 52 C 25 49, 35 44, 55 41 S 90 36, 110 28 S 150 22, 165 15 S 190 9, 200 6 L 200 60 L 0 60 Z"
+            fill="url(#atlas-fill)"
             variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { delay: 0.8, duration: 0.8 } } }}
           />
           <motion.path
-            d="M0 70 C 25 66, 35 58, 55 55 S 90 48, 110 38 S 150 30, 165 20 S 190 12, 200 8"
+            d="M0 52 C 25 49, 35 44, 55 41 S 90 36, 110 28 S 150 22, 165 15 S 190 9, 200 6"
             fill="none"
             style={{ stroke: accent }}
             strokeWidth="2"
@@ -108,23 +110,37 @@ function AtlasArt({ accent }) {
           />
         </svg>
       </Panel>
-      <Panel label="LVR">
-        <Ring accent={accent} value={0.62} />
-      </Panel>
-      <Panel label="Goals" className="col-span-3">
-        <ul className="flex flex-1 flex-col justify-around gap-1.5">
-          {goals.map(([name, v], i) => (
-            <li key={name} className="flex items-center gap-2">
-              <span className="w-16 shrink-0 text-[0.6rem] text-muted">{name}</span>
-              <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-2">
-                <motion.span
-                  className="block h-full origin-left rounded-full"
-                  style={{ width: `${v * 100}%`, background: accent }}
-                  variants={growX}
-                  custom={i}
-                />
-              </span>
+      <Panel label="Connected">
+        <ul className="flex flex-1 flex-col justify-around gap-1">
+          {accounts.map((name, i) => (
+            <li key={name} className="flex items-center gap-1.5 text-[0.6rem]">
+              <motion.span
+                className="grid h-3 w-3 shrink-0 place-items-center rounded-full text-[0.45rem] font-bold text-[var(--on-accent)]"
+                style={{ background: accent }}
+                variants={pop}
+                custom={i}
+              >
+                ✓
+              </motion.span>
+              <span className="truncate">{name}</span>
             </li>
+          ))}
+        </ul>
+        <p className="mono text-[0.5rem] text-muted">Read-only</p>
+      </Panel>
+      <Panel label="Maps" className="col-span-3">
+        <ul className="grid flex-1 grid-cols-2 gap-1.5">
+          {maps.map(([name, value], i) => (
+            <motion.li
+              key={name}
+              className="flex items-center justify-between gap-2 rounded-md border border-line px-2 py-1"
+              style={i === 0 ? { borderColor: accent } : undefined}
+              variants={pop}
+              custom={i + 3}
+            >
+              <span className="truncate text-[0.6rem] text-muted">{name}</span>
+              <span className="mono shrink-0 text-[0.6rem] text-text">{value}</span>
+            </motion.li>
           ))}
         </ul>
       </Panel>

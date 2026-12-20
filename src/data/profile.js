@@ -2,7 +2,7 @@ import profile from "../assets/profile-photo.jpeg";
 
 export const profileData = {
   name: "Abdul Wahab",
-  title: "Full-Stack Developer",
+  title: "Full Stack Engineer",
   currently: "Algotix AI",
   since: "Sep 2025",
   location: "Pakistan",
