@@ -1,67 +1,34 @@
-import profile from "../assets/profile_pic3.png";
+import profile from "../assets/profile-photo.jpeg";
 
 export const profileData = {
   name: "Abdul Wahab",
-  title: "Full-Stack Engineer",
+  title: "Full Stack Engineer",
+  currently: "Algotix AI",
+  since: "Sep 2025",
   location: "Pakistan",
+  timeZone: "Asia/Karachi",
+  timeZoneLabel: "PKT · UTC+5",
   status: "Available for work",
-  kicker: "Available for freelance engagements and full-time opportunities.",
-  intro:
-    "I build production web applications with React, Next.js, Node, and TypeScript. My work spans real-time dashboards and payment flows through to secure, multi-tenant backend systems and third-party integrations.",
-  roles: [
-    "Production SaaS and fintech platforms",
-    "React, Next.js, and TypeScript front-ends",
-    "Node, Express, and NestJS backend systems",
-  ],
+  // Public contact email for the click-to-copy button (hidden while empty).
+  email: "imabwahab56@gmail.com",
+  // One-line positioning statement. Words wrapped in *asterisks* are highlighted.
+  headline: "Full-stack apps, built *end to end*.",
+  bio: "I'm Abdul Wahab, a Full Stack Engineer. I build software end to end, from the data and logic underneath to the interface people actually use. Tools change from one project to the next, but the fundamentals don't, and that's where I've put my time. I own my work from the first idea to production, and I care about clear code and products that feel fast.",
+  tagline:
+    "React, Next.js, Node and TypeScript, from real-time dashboards and polished interfaces to APIs, databases and deployment.",
   profileImage: profile,
-  availability:
-    "I do my best work on products that require thoughtful frontend execution, reliable backend architecture, and disciplined delivery from development through deployment.",
-  primaryCta: {
-    label: "View Projects",
-    to: "projects",
-  },
-  secondaryCta: {
-    label: "Contact Me",
-    to: "contact",
-  },
   stats: [
-    { value: "3", label: "Production platforms at Algotix AI" },
-    { value: "5+", label: "Production integrations shipped" },
-    { value: "TypeScript", label: "Primary development stack" },
-  ],
-  spotlight: [
-    "Real-time, data-driven frontend delivery",
-    "Secure APIs and multi-tenant backend logic",
-    "Payment, telephony, and AI integrations",
-  ],
-  stacks: [
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Node.js",
-    "NestJS",
-    "PostgreSQL",
-    "Supabase",
-    "Stripe",
-    "Tailwind CSS",
+    { value: 3, suffix: "", label: "Production platforms" },
+    { value: 5, suffix: "+", label: "Live integrations" },
+    { value: 5, suffix: "", label: "Products shipped end to end" },
   ],
 };
 
-export const strengths = [
-  {
-    title: "Frontend Engineering",
-    text: "Responsive React and Next.js interfaces in TypeScript, with reusable component libraries, data visualizations, and real-time UX driven by TanStack Query and Supabase Realtime.",
-  },
-  {
-    title: "Backend & APIs",
-    text: "Node.js, Express, and NestJS services with layered architecture, secure multi-tenant access control, and reliable API and business-logic design.",
-  },
-  {
-    title: "Integrations & Payments",
-    text: "Production integrations across Stripe billing, Twilio telephony, OpenAI analysis, Clerk authentication, and open-banking aggregation.",
-  },
-  {
-    title: "Data & Deployment",
-    text: "PostgreSQL, Supabase, MongoDB, and MySQL data modeling, deployed via Docker and Google Cloud Run / Vercel with Git-based CI/CD.",
-  },
+// Short, quotable working principles (shown as a manifesto).
+export const principles = [
+  { line: "Start with the data.", note: "Get the model right and the rest of the stack gets simpler." },
+  { line: "Keep the API clear.", note: "Clean contracts, validation, and errors the UI can actually use." },
+  { line: "Make the UI feel fast.", note: "Loading states, instant feedback, no dead ends." },
+  { line: "Make it obvious.", note: "Code the next person can read without me." },
+  { line: "Then make it fast.", note: "And measure it, rather than guessing." },
 ];
